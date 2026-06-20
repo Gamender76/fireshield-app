@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #1a1a2e; overflow: hidden; }
+  #root { display: flex; justify-content: center; align-items: center; }
+}
+
+@layer utilities {
+  .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
+  .scrollable { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Phone shell */
+.phone-shell {
+  width: 393px;
+  height: 100vh;
+  max-height: 852px;
+  position: relative;
+  background: #F5F6FA;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.1);
+  border-radius: 48px;
+}
+
+@media (max-width: 430px) {
+  body { background: #F5F6FA; }
+  .phone-shell { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; box-shadow: none; }
+}
+
+/* Transitions */
+.screen-enter { animation: slideUp 0.25s ease-out; }
+@keyframes slideUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+/* Ripple button */
+.btn-touch { transition: transform 0.1s ease, opacity 0.1s ease; }
+.btn-touch:active { transform: scale(0.97); opacity: 0.85; }
